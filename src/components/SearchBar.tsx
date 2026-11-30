@@ -33,10 +33,10 @@ export function SearchBar({ slug, locale, minNights, maxGuests }: { slug: string
     router.push(`/${locale}/properties/${slug}?${q}#book`);
   };
 
-  const seg = "flex min-h-[64px] flex-1 flex-col justify-center rounded-full px-6 text-left hover:bg-canvas/70";
+  const seg = "flex min-h-[60px] min-w-0 flex-1 flex-col justify-center rounded-2xl px-4 text-left hover:bg-canvas/70 md:min-h-[64px] md:rounded-full md:px-6";
   return (
     <div ref={box} className="relative">
-      <div className="flex flex-col gap-1 rounded-3xl border border-line bg-paper p-2 shadow-[0_10px_40px_rgba(30,43,56,0.14)] md:flex-row md:items-center md:rounded-full">
+      <div className="grid grid-cols-2 gap-1 rounded-3xl border border-line bg-paper p-2 shadow-[0_10px_40px_rgba(30,43,56,0.14)] md:flex md:flex-row md:items-center md:rounded-full">
         <button type="button" className={seg} onClick={() => setOpen(open === "dates" ? "" : "dates")} aria-expanded={open === "dates"}>
           <span className="text-[11px] font-bold uppercase tracking-wider">{d.search.arrival}</span>
           <span className={range.from ? "" : "text-ink-soft"}>{range.from ? fmtDate(range.from, locale) : d.search.addDates}</span>
@@ -47,11 +47,11 @@ export function SearchBar({ slug, locale, minNights, maxGuests }: { slug: string
           <span className={range.to ? "" : "text-ink-soft"}>{range.to ? fmtDate(range.to, locale) : d.search.addDates}</span>
         </button>
         <span className="hidden h-8 w-px bg-line md:block" />
-        <button type="button" className={seg} onClick={() => setOpen(open === "guests" ? "" : "guests")} aria-expanded={open === "guests"}>
+        <button type="button" className={`${seg} col-span-2`} onClick={() => setOpen(open === "guests" ? "" : "guests")} aria-expanded={open === "guests"}>
           <span className="text-[11px] font-bold uppercase tracking-wider">{d.search.guests}</span>
           <span>{total} {total === 1 ? d.search.guest1 : d.search.guestsN}</span>
         </button>
-        <button type="button" onClick={go} className="btn m-1 min-h-[56px] md:rounded-full">
+        <button type="button" onClick={go} className="btn col-span-2 m-1 min-h-[52px] md:min-h-[56px] md:rounded-full">
           <Icon name="calendar" size={20} weight="bold" /> {d.search.go}
         </button>
       </div>

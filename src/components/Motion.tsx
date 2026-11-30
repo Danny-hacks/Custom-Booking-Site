@@ -76,9 +76,20 @@ export function ScrollState() {
  * Scroll-linked parallax for a hero: writes the scroll offset to CSS variables on its own element
  * (--py in px, --pp as 0..1 of one screen), and CSS moves the layers (.parallax-bg, .parallax-fg).
  * One rAF per frame at most, nothing on reduced motion, and it stops updating once the hero is off screen.
+ * It also writes --hero-top (how far down the page the hero starts: header + offer banner), so the hero can
+ * fill exactly the rest of the screen; kept up to date when the banner is closed or the window resized.
  */
 export function Parallax({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => el.style.setProperty("--hero-top", `${Math.max(0, el.getBoundingClientRect().top + window.scrollY)}px`);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -37,31 +37,34 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <main>
       {/* HERO */}
       <section>
-        <Parallax className="relative isolate min-h-[max(560px,calc(100svh-11rem))] overflow-hidden bg-navy">
-          {/* the photo layer is taller than the hero so it can slide without showing an edge */}
-          <div className="parallax-bg absolute inset-x-0 -top-[6%] -z-10 h-[112%]">
-            <Image src={hero.src} alt={alt(hero)} fill priority sizes="100vw" className="hero-zoom object-cover" />
+        {/* full screen below the header; only the photo layer is clipped, so the search bar's pickers can open below the hero */}
+        <Parallax className="relative isolate z-10 flex min-h-[max(600px,calc(100svh-var(--hero-top,108px)))] flex-col bg-navy">
+          <div className="absolute inset-0 -z-10 overflow-hidden">
+            {/* taller than the hero so it can slide without showing an edge */}
+            <div className="parallax-bg absolute inset-x-0 -top-[6%] h-[112%]">
+              <Image src={hero.src} alt={alt(hero)} fill priority sizes="100vw" className="hero-zoom object-cover" />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/25 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy/70 to-transparent" />
           </div>
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/70 via-navy/25 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-navy/60 to-transparent" />
-          <div className="parallax-fg mx-auto flex min-h-[max(560px,calc(100svh-11rem))] max-w-[1240px] flex-col justify-end px-5 pb-28 pt-12 sm:px-8 sm:pb-32 [&>*]:max-w-[720px]">
+          <div className="parallax-fg mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-end px-5 pb-8 pt-12 sm:px-8 sm:pb-10 [&>*]:max-w-[720px]">
             <p className="rise inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur">
               <Icon name="pin" size={16} weight="fill" /> {d.home.eyebrow}
             </p>
             <h1 className="rise mt-5 text-[40px] text-white [text-shadow:0_2px_18px_rgba(30,18,8,0.5)] [--d:1] sm:text-[58px] lg:text-[68px]">La Bastide de Lestrebaldie</h1>
             <p className="rise mt-4 max-w-[34rem] text-[17px] text-white/90 [--d:3]">{c.tagline}</p>
-            <ul className="mt-6 flex flex-wrap gap-2.5">
+            <ul className="no-scrollbar -mx-5 mt-6 flex gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
               {[["pool", c.highlights[1]], ["star", c.highlights[0]], ["car", c.highlights[2]]].map(([i, l], n) => (
-                <li key={l} style={{ "--d": n + 4 } as React.CSSProperties} className="rise flex items-center gap-2 rounded-full bg-paper/95 px-4 py-2 text-sm font-semibold text-ink">
+                <li key={l} style={{ "--d": n + 4 } as React.CSSProperties} className="rise flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-paper/95 px-4 py-2 text-sm font-semibold text-ink">
                   <Icon name={i} size={18} className="text-sun" weight="fill" /> {l}
                 </li>
               ))}
             </ul>
           </div>
+          <div className="relative z-20 mx-auto w-full max-w-[1000px] px-5 pb-8 sm:px-6 sm:pb-12">
+            <div className="rise [--d:6]"><SearchBar slug={p.slug} locale={locale} minNights={p.minNights} maxGuests={p.maxGuests} /></div>
+          </div>
         </Parallax>
-        <div className="relative z-20 mx-auto -mt-14 max-w-[1000px] px-5 sm:px-6">
-          <div className="rise [--d:6]"><SearchBar slug={p.slug} locale={locale} minNights={p.minNights} maxGuests={p.maxGuests} /></div>
-        </div>
       </section>
 
       {/* DEALS */}
