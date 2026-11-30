@@ -53,7 +53,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             </p>
             <h1 className="rise mt-5 text-[40px] text-white [text-shadow:0_2px_18px_rgba(30,18,8,0.5)] [--d:1] sm:text-[58px] lg:text-[68px]">La Bastide de Lestrebaldie</h1>
             <p className="rise mt-4 max-w-[34rem] text-[17px] text-white/90 [--d:3]">{c.tagline}</p>
-            <ul className="no-scrollbar -mx-5 mt-6 flex gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            <ul className="mt-6 hidden flex-wrap gap-2.5 sm:flex">
               {[["pool", c.highlights[1]], ["star", c.highlights[0]], ["car", c.highlights[2]]].map(([i, l], n) => (
                 <li key={l} style={{ "--d": n + 4 } as React.CSSProperties} className="rise flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-paper/95 px-4 py-2 text-sm font-semibold text-ink">
                   <Icon name={i} size={18} className="text-sun" weight="fill" /> {l}

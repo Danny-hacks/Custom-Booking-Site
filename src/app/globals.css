@@ -154,6 +154,8 @@ textarea.field { padding-top: 12px; min-height: 96px; }
 [data-reveal="up"] { transform: translateY(28px); }
 [data-reveal="left"] { transform: translateX(-32px); }
 [data-reveal="right"] { transform: translateX(32px); }
+/* phones: side reveals rise instead, so nothing starts off the right edge (that widened the page by 12px) */
+@media (max-width: 767px) { [data-reveal="left"], [data-reveal="right"] { transform: translateY(28px); } }
 [data-reveal="scale"] { transform: scale(0.94); }
 [data-reveal="img"] { clip-path: inset(7% 7% 0 7% round 28px); transform: scale(1.03); }
 [data-reveal="img"] img { scale: 1.14; transition: scale 1.6s var(--ease-out); transition-delay: calc(var(--d, 0) * 70ms); }
