@@ -10,7 +10,8 @@
     "lint": "eslint",
     "postinstall": "node scripts/ensure-server-only-stub.mjs && node scripts/prisma-provider.mjs && prisma generate",
     "db:setup": "node scripts/prisma-provider.mjs && prisma db push && prisma db seed",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "admin:reset": "node scripts/reset-admin.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
