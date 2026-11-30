@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useDismiss } from "./useDismiss";
 import { useRouter } from "next/navigation";
 import { DateRange } from "./DateRange";
 import { Guests, type GuestState } from "./Guests";
@@ -28,6 +29,8 @@ export function BookingCard({
   const [code, setCode] = useState((initial?.code ?? "").toUpperCase());
   const [showCode, setShowCode] = useState(!!initial?.code);
   const [blocked, setBlocked] = useState<string[]>([]);
+  const pickers = useRef<HTMLDivElement>(null);
+  useDismiss(pickers, open !== "", useCallback(() => setOpen(""), []));
   const [result, setResult] = useState<{ key: string; quote?: Quote; err?: string }>({ key: "" });
 
   useEffect(() => {
@@ -78,6 +81,7 @@ export function BookingCard({
         )}
       </p>
 
+      <div ref={pickers}>
       <div className="mt-4 overflow-hidden rounded-xl border border-ink/70">
         <div className="grid grid-cols-2">
           <button type="button" onClick={() => setOpen(open === "dates" ? "" : "dates")} className="border-r border-ink/70 p-3 text-left hover:bg-canvas/60" aria-expanded={open === "dates"}>
@@ -119,6 +123,7 @@ export function BookingCard({
           </div>
         </div>
       )}
+      </div>
 
       {showCode ? (
         <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); setCode(codeInput.trim().toUpperCase()); }}>

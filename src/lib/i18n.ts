@@ -66,7 +66,7 @@ const en = {
   card: {
     perNight: "per night",
     from: "from",
-    reserve: "Reserve",
+    reserve: "Book now",
     checking: "Checking…",
     notCharged: "You won't be charged yet",
     nights: "nights",

@@ -15,7 +15,7 @@ import { ReviewsSection } from "@/components/Reviews";
 import { DetailsRail } from "@/components/DetailsRail";
 import { Ornament } from "@/components/Ornament";
 import { Icon } from "@/components/Icon";
-import { Reveal, CountUp } from "@/components/Motion";
+import { Reveal, CountUp, Parallax } from "@/components/Motion";
 import { eur } from "@/lib/dates";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
@@ -37,10 +37,14 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <main>
       {/* HERO */}
       <section>
-        <div className="relative isolate min-h-[600px] overflow-hidden bg-navy sm:min-h-[700px]">
-          <Image src={hero.src} alt={alt(hero)} fill priority sizes="100vw" className="hero-zoom -z-10 object-cover" />
+        <Parallax className="relative isolate min-h-[max(560px,calc(100svh-11rem))] overflow-hidden bg-navy">
+          {/* the photo layer is taller than the hero so it can slide without showing an edge */}
+          <div className="parallax-bg absolute inset-x-0 -top-[6%] -z-10 h-[112%]">
+            <Image src={hero.src} alt={alt(hero)} fill priority sizes="100vw" className="hero-zoom object-cover" />
+          </div>
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/70 via-navy/25 to-transparent" />
-          <div className="mx-auto flex min-h-[600px] max-w-[1240px] flex-col justify-end px-5 pb-28 pt-12 sm:min-h-[700px] sm:px-8 [&>*]:max-w-[720px]">
+          <div className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-navy/60 to-transparent" />
+          <div className="parallax-fg mx-auto flex min-h-[max(560px,calc(100svh-11rem))] max-w-[1240px] flex-col justify-end px-5 pb-28 pt-12 sm:px-8 sm:pb-32 [&>*]:max-w-[720px]">
             <p className="rise inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur">
               <Icon name="pin" size={16} weight="fill" /> {d.home.eyebrow}
             </p>
@@ -54,7 +58,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               ))}
             </ul>
           </div>
-        </div>
+        </Parallax>
         <div className="relative z-20 mx-auto -mt-14 max-w-[1000px] px-5 sm:px-6">
           <div className="rise [--d:6]"><SearchBar slug={p.slug} locale={locale} minNights={p.minNights} maxGuests={p.maxGuests} /></div>
         </div>

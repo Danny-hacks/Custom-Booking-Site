@@ -71,3 +71,30 @@ export function ScrollState() {
   }, []);
   return null;
 }
+
+/**
+ * Scroll-linked parallax for a hero: writes the scroll offset to CSS variables on its own element
+ * (--py in px, --pp as 0..1 of one screen), and CSS moves the layers (.parallax-bg, .parallax-fg).
+ * One rAF per frame at most, nothing on reduced motion, and it stops updating once the hero is off screen.
+ */
+export function Parallax({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const h = el.offsetHeight || window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, h));
+      el.style.setProperty("--py", `${y}px`);
+      el.style.setProperty("--pp", String(y / h));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tick();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, []);
+  return <div ref={ref} className={className}>{children}</div>;
+}

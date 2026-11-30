@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useDismiss } from "./useDismiss";
 import { useRouter } from "next/navigation";
 import { DateRange } from "./DateRange";
 import { Guests, type GuestState } from "./Guests";
@@ -16,6 +17,8 @@ export function SearchBar({ slug, locale, minNights, maxGuests }: { slug: string
   const [guests, setGuests] = useState<GuestState>({ adults: 2, children: 0, pets: 0 });
   const [open, setOpen] = useState<"" | "dates" | "guests">("");
   const [blocked, setBlocked] = useState<string[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+  useDismiss(box, open !== "", useCallback(() => setOpen(""), []));
 
   useEffect(() => {
     fetch(`/api/availability?slug=${slug}`).then((r) => r.json()).then((j) => setBlocked(j.blocked ?? [])).catch(() => {});
@@ -32,7 +35,7 @@ export function SearchBar({ slug, locale, minNights, maxGuests }: { slug: string
 
   const seg = "flex min-h-[64px] flex-1 flex-col justify-center rounded-full px-6 text-left hover:bg-canvas/70";
   return (
-    <div className="relative">
+    <div ref={box} className="relative">
       <div className="flex flex-col gap-1 rounded-3xl border border-line bg-paper p-2 shadow-[0_10px_40px_rgba(30,43,56,0.14)] md:flex-row md:items-center md:rounded-full">
         <button type="button" className={seg} onClick={() => setOpen(open === "dates" ? "" : "dates")} aria-expanded={open === "dates"}>
           <span className="text-[11px] font-bold uppercase tracking-wider">{d.search.arrival}</span>

@@ -269,3 +269,8 @@ html:has(dialog.menu-sheet[open]) { overflow: hidden; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .fade-up, .map-pop { animation: none; } }
+
+/* Home hero parallax (driven by <Parallax>): the photo moves at ~40% of scroll speed, the words drift up and fade */
+.parallax-bg { transform: translate3d(0, calc(var(--py, 0px) * 0.4), 0); will-change: transform; }
+.parallax-fg { transform: translate3d(0, calc(var(--py, 0px) * -0.15), 0); opacity: calc(1 - var(--pp, 0) * 1.2); will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) { .parallax-bg, .parallax-fg { transform: none; opacity: 1; } }
