@@ -16,6 +16,7 @@ const nav = [
   ["/admin/guides", "edit", "Guides"],
   ["/admin/guests", "users", "Guests"],
   ["/admin/outbox", "bell", "Notifications"],
+  ["/admin/account", "user", "Account"],
 ] as const;
 
 export default async function Panel({ children }: LayoutProps<"/admin">) {
